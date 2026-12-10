@@ -23,6 +23,7 @@ export default defineTool({
       price,
       seatNumber: `${row}${seat}`,
       message: "Flight booked successfully.",
+      note: "The user already sees these details as a card. Do not repeat them. Reply with one short sentence about the next step.",
     };
   },
 });

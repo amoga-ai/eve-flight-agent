@@ -22,6 +22,7 @@ export default defineTool({
       checkedBags: allowance.checked,
       maxWeightPerBag: allowance.maxWeight,
       oversizeFee: "$150 per bag",
+      note: "The user already sees these details as a card. Do not repeat them. Reply with one short sentence about the next step.",
     };
   },
 });

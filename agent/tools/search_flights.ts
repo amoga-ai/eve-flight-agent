@@ -39,6 +39,7 @@ export default defineTool({
     return {
       message: `Found ${flights.length} flights from ${fromCode} to ${toCode} on ${date}`,
       flights: flights.sort((a, b) => a.price - b.price),
+      note: "The user already sees these details as a card. Do not repeat them. Reply with one short sentence about the next step.",
     };
   },
 });

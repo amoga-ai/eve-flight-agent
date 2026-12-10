@@ -11,6 +11,6 @@ export default defineTool({
     if (!airport) {
       return { error: `Airport code ${code} not found`, suggestion: `Try one of: ${Object.keys(airports).join(", ")}` };
     }
-    return { code, ...airport, terminals: randomInt(1, 4), averageDelay: `${randomInt(0, 29)} minutes` };
+    return { code, ...airport, terminals: randomInt(1, 4), averageDelay: `${randomInt(0, 29)} minutes`, note: "The user already sees these details as a card. Do not repeat them. Reply with one short sentence about the next step.", };
   },
 });

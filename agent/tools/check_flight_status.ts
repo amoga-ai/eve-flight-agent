@@ -25,6 +25,7 @@ export default defineTool({
       arrival: arrival.toISOString(),
       gate: `${"ABCD"[randomInt(0, 3)]}${randomInt(1, 30)}`,
       terminal: randomInt(1, 4),
+      note: "The user already sees these details as a card. Do not repeat them. Reply with one short sentence about the next step.",
     };
   },
 });
