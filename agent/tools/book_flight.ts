@@ -1,0 +1,28 @@
+import { defineTool } from "eve/tools";
+import { always } from "eve/tools/approval";
+import { z } from "zod";
+import { randomInt } from "../lib/flights.js";
+
+export default defineTool({
+  description: "Book a flight for a passenger. Requires the person's approval before it runs.",
+  inputSchema: z.object({
+    flightNumber: z.string().describe("Flight number to book"),
+    passengerName: z.string().describe("Full name of the passenger"),
+    price: z.number().describe("Total price in USD, from the search result"),
+    seatPreference: z.enum(["window", "aisle", "middle"]).optional(),
+  }),
+  approval: always(),
+  async execute({ flightNumber, passengerName, price, seatPreference }) {
+    const row = randomInt(1, 30);
+    const seat = seatPreference === "window" ? "A" : seatPreference === "aisle" ? "C" : "B";
+    return {
+      success: true,
+      confirmationNumber: `BK${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
+      passengerName,
+      flightNumber,
+      price,
+      seatNumber: `${row}${seat}`,
+      message: "Flight booked successfully.",
+    };
+  },
+});
