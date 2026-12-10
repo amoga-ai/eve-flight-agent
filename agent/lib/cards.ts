@@ -104,3 +104,20 @@ export function flightCard(toolName: string, rawOutput: unknown): CardElement | 
       return null;
   }
 }
+
+export function approvalCard(toolName: string, rawInput: unknown): CardElement | null {
+  if (toolName !== "book_flight") return null;
+  const input = unwrap(rawInput);
+  const seat = show(input.seatPreference);
+  return Card({
+    title: "Confirm booking",
+    children: [
+      rows([
+        ["Flight", input.flightNumber],
+        ["Passenger", input.passengerName],
+        ["Seat", seat ? seat[0].toUpperCase() + seat.slice(1) : "Any"],
+        ["Price", input.price !== undefined ? `$${input.price}` : undefined],
+      ]),
+    ],
+  });
+}
