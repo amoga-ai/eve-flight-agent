@@ -11,4 +11,9 @@ const openrouter = createOpenAICompatible({
 export default defineAgent({
   model: openrouter(process.env.AGENT_MODEL ?? "qwen/qwen3.6-flash"),
   modelContextWindowTokens: 128_000,
+  modelOptions: {
+    providerOptions: {
+      openrouter: { parallel_tool_calls: false },
+    },
+  },
 });
