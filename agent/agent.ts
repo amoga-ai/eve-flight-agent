@@ -16,4 +16,9 @@ export default defineAgent({
       openrouter: { parallel_tool_calls: false },
     },
   },
+  experimental: {
+    workflow: {
+      world: "@workflow/world-postgres",
+    },
+  }
 });
